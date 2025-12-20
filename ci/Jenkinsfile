@@ -10,6 +10,16 @@ pipeline {
         sh 'uname -a'
         sh 'pwd'
       }
+      
     }
+    stage('Use secret') {
+  steps {
+    withCredentials([string(credentialsId: 'demo-secret', variable: 'MY_SECRET')]) {
+      sh 'echo "Secret is available"'
+      sh 'echo "Length: ${#MY_SECRET}"'
+    }
+  }
+}
+
   }
 }
